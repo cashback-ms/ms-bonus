@@ -1,0 +1,31 @@
+databaseChangeLog:
+  - changeSet:
+      id: 2
+      author: ibrahim nebizade
+      changes:
+        - createTable:
+            tableName: cashback_history
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: account_id
+                  type: BIGINT
+              - column:
+                  name: cashback_amount
+                  type: DECIMAL(19,2)
+              - column:
+                  name: balance
+                  type: DECIMAL(19,2)
+              - column:
+                  name: payment_type
+                  type: VARCHAR(50)
+              - column:
+                  name: timestamp
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP

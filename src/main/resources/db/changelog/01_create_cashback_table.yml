@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1
+      author: ibrahim nebizade
+      changes:
+        - createTable:
+            tableName: cashbacks
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: payment_type
+                  type: VARCHAR(30)
+              - column:
+                  name: percent
+                  type: int
+              - column:
+                  name: create_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
